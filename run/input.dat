@@ -1,0 +1,3 @@
+// The inputfile should be formatted followingly (each element is separated by a <tab>):
+// name of the object, initial x position, initial y position, initial z position, initial velocity, mass of the object
+"jupiter"	x	y	z	v	m
