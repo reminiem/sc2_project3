@@ -1,3 +1,12 @@
 // The inputfile should be formatted followingly (each element is separated by a <tab>):
-// name of the object, initial x position, initial y position, initial z position, initial velocity, mass of the object
+// name of the object, initial x position, initial y position, initial z position, orbital speed at periapsis, mass of the object
+"sun"	x	y	z	v	m
+//"mercury"	x	y	z	v	m
+//"venus"	x	y	z	v	m
+//"earth"	x	y	z	v	m
+//"mars"	x	y	z	v	m
 "jupiter"	x	y	z	v	m
+//"saturnus"	x	y	z	v	m
+//"uranus"	x	y	z	v	m
+//"eptune"	x	y	z	v	m
+"testi"	1	1	0	2	5
