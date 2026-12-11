@@ -7,13 +7,15 @@ Initial values of the objecs should be given in this format (each element is sep
 name of the object, initial x position, initial y position, initial z position, orbital speed at periapsis, mass of the object
 
 Example:<br>
-    10
-    "Sun"	x	y	z	v	m
-    "Mercury"	x	y	z	v	m
-    "Venus"	x	y	z	v	m
-    "Earth"	x	y	z	v	m
-    "Mars"	x	y	z	v	m
-    "Jupiter"	x	y	z	v	m
-    "Saturn"	x	y	z	v	m
-    "Uranus"	x	y	z	v	m
-    "Neptune"	x	y	z	v	m
+`
+    10  
+    "Sun"	x	y	z	v	m  
+    "Mercury"	x	y	z	v	m  
+    "Venus"	x	y	z	v	m  
+    "Earth"	x	y	z	v	m  
+    "Mars"	x	y	z	v	m  
+    "Jupiter"	x	y	z	v	m  
+    "Saturn"	x	y	z	v	m  
+    "Uranus"	x	y	z	v	m  
+    "Neptune"	x	y	z	v	m  
+`
