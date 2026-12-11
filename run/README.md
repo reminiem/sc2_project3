@@ -1,10 +1,10 @@
-## The inputfile should be formatted followingly
+## The inputfile should be formatted followingly:
 
 First row: Value of m, aka how many time steps between each recorded state of the system<br>
 Second row: The initial values of the central object
 Rest of the rows: The initial values of objects orbiting the central object
 
-Initial values of the objecs should be given in this format (each element is separated by \<tab>s):<br>
+Initial values of the objecs should be given in this format (each element is separated by tabs or spaces):<br>
 name of the object, initial x position, initial y position, initial z position, orbital speed at periapsis, mass of the object
 
 ---
