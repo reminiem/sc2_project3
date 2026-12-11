@@ -14,9 +14,6 @@ void verlet(double x, double y, double z, double v_x, double v_y, double v_z, do
 	std::ofstream out("data.dat");
 	out << std::setprecision(10);
 
-	// a list where previous interation initial values can be stored temporarily
-	std::vector<object> object_storage(object_count);
-
 
 	//verlet tähän, tyyliä jotain
 	for (int i = 0; i <= steps; i++) {
@@ -28,55 +25,61 @@ void verlet(double x, double y, double z, double v_x, double v_y, double v_z, do
 		
 
 		// This loop goes through all given objects and calculates the next coordinates for them
-		for (int j = 0; j < object_count; j++)
+		// Eli tästä alkais oikeesti verlet fuction
+		for (int obj_num = 0; obj_num < object_count; obj_num++)
 		{	
-			// Checks if it's the first time calculating these
-			if (i == 0)
-			{
-				//initial vectors from given coordinates
-				Point3d r_init = (x, y, z);
-				Point3d v_init = (v_x, v_y, v_z);
-			}
 			
+			// Verlet function takes object_storage as intake, initial conditions from there
+			Point3d pos_init = storage[obj_num].pos;
+			Point3d v_init   = storage[obj_num].v;
+			double  m        = storage[obj_num].m; 
 
-			//a_i initial acceleration of object 1 caused by object 2
-				Point3d a_init = a_vec(r_init, M);
+			// initial acceleration of object without any forces
+				Point3d a_init = (0, 0, 0);
 
 			
 			// Loop for calculating sum of accelertaions caused by every object
 			//HUOHHHHHHHHUOHOUHOHUHUHOUHOHUHUHOHUOHUOHUHOHHHH MIUAMAUIAMIAUMIAUUUU
 			// :3
-			for (object k : input_objects)
-			{
-				Point3d r_object = 
+			for (object opp : storage)
+			{	
+				// Skips the object itself, we want only other objects that affect this one
+				if (opp == storage[obj_num])
+				{
+					continue;
+				}
+				
+				// distance vector to opponent and mass of opponent
+				Point3d r_vec = opp.pos - pos_init;
+				double M = opp.m;
+				//acceleration caused by opponent
+				Point3d a_vec_opp = a_vec(r_vec, M);
+				// sums opponent acceleration to the total
+				Point3d a_init = a_init + a_vec_opp;
+				//Loop goes again through all objects in the object_storage
 			}
-			
 			
 
 			//Here starts the verlet calculations
-			//r_i+1
-			Point3d r_next = r_init + v_init * dt + a_init * (0.5*dt*dt);
+			//pos_i+1
+			Point3d pos_next = pos_init + v_init * dt + a_init * (0.5*dt*dt);
 			
 
 			//a_i+1
-			Point3d a_next = a_vec(r_next, M);
+			Point3d a_next = a_vec(pos_next, M);
 
 			//v_i+1
 			Point3d v_next = v_init + (a_init + a_next) * (0.5*dt);
 
 
-			//sitte tässä vaiheessa r_ next talteen tiedostoon
-
-			out << jotaijotaijotai 
 
 			// Define initial coords and velocity for next loop
-			Point3d r_init = r_next;
+			Point3d pos_init = pos_next;
 			Point3d v_init = v_next;
 
 			//Before next iteration, the new r_init and v_init must be memorised for next timestep
-			object must_be_saved = (r_init, v_init, M);
-
-			object_storage[j] = must_be_saved;
+			object must_be_saved = (pos_init, v_init, m);
+			storage[obj_num] = must_be_saved;
 
 		}
 		//add to total time

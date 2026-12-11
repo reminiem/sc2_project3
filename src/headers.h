@@ -2,6 +2,7 @@
 #include <fstream>
 #include <iomanip>
 
+// oisko sitten verlet(vector storage)
 void verlet(double x, double y, double z, double v_x, double v_y, double v_z, double m);
 
 //hectooooor
@@ -31,12 +32,12 @@ Point3d norm(Point3d a);
 Point3d operator*(Point3d a, double kerroin);
 
 
-// This is a new data structure of storing info about planets/objects, (acceleration, velocity, mass)
+// This is a new data structure of storing info about planets/objects, (position, velocity, mass)
 struct object{
-    Point3d a, v;
-    double M;
+    Point3d pos, v;
+    double m;
     object();
-    object(Point3d a, Point3d v, double M)
+    object(Point3d pos, Point3d v, double m);
 }
 
 
