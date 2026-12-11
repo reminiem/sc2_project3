@@ -8,14 +8,14 @@ name of the object, initial x position, initial y position, initial z position, 
 
 Example:<br>
 `
-10<br>
-"Sun"	x	y	z	v	m<br>
-"Mercury"	x	y	z	v	m<br>
-"Venus"	x	y	z	v	m<br>
-"Earth"	x	y	z	v	m<br>
-"Mars"	x	y	z	v	m<br>
-"Jupiter"	x	y	z	v	m<br>
-"Saturn"	x	y	z	v	m<br>
-"Uranus"	x	y	z	v	m<br>
-"Neptune"	x	y	z	v	m
+    10
+    "Sun"	x	y	z	v	m
+    "Mercury"	x	y	z	v	m
+    "Venus"	x	y	z	v	m
+    "Earth"	x	y	z	v	m
+    "Mars"	x	y	z	v	m
+    "Jupiter"	x	y	z	v	m
+    "Saturn"	x	y	z	v	m
+    "Uranus"	x	y	z	v	m
+    "Neptune"	x	y	z	v	m
 `
