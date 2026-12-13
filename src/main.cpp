@@ -1,3 +1,6 @@
+#include "verlet.h"
+#include "headers.h"
+
 int main(){
 
     double t = 0.0;
@@ -6,14 +9,28 @@ int main(){
 	int steps = static_cast<int>(t_max/dt);
 
 
-	std::ofstream out("data.dat");
+	std::ofstream out("output.dat");
 	out << std::setprecision(10);
 	// a list where previous interation initial values can be stored temporarily
 	std::vector<object> object_storage(object_count);
 
-    // Tässä yks loop, joka laittaa alkupaikat, nopeudet ja massat inputfilestä
-    // object_storageen
+    // Tässä yks loop, joka laittaa alkupaikat, nopeude, massat ja nimet inputfilestä object_storageen
     
+
+
+
+
+
+
+
+    
+	// object names for the output file
+	for (object obj : object_storage){
+
+	    out << obj.name << "\t"; 
+	}
+
+	out << "\n";
 
 
 
@@ -25,11 +42,17 @@ int main(){
 
         // tässä object_storagesta luettais tän hetkiset koordinaatit 
         //jokaselle kappaleelle outputfileen
+	
+	if (i % m == 0) {
 
-        for (object obj : object_storage){
+		for (object obj : object_storage){
 
-            out << "x-coord: " << obj[0].x << "y-coord: " << obj[0].y << "z-coord: " << obj[0].z;
-        }
+		    out << obj.pos.x << "\t" << obj.pos.y << "\t" << obj.pos.z << "\t";
+		}
+		
+		out << "\n";
+
+	}
 
         // verlet funktio laskisi jokaiselle kappaleelle uudet paikat ja tallentaa ne object_storageen
         verlet(object_storage);
@@ -37,8 +60,6 @@ int main(){
         //lisätään kokonaisaikaan dt ja sitte loop uudestaan
         t += dt;
     }
-    
-
 
     return 0;
 }

@@ -1,6 +1,7 @@
 #include <cmath>
 #include <fstream>
 #include <iomanip>
+#include <string>
 
 // oisko sitten verlet(vector storage)
 void verlet(double x, double y, double z, double v_x, double v_y, double v_z, double m);
@@ -36,8 +37,9 @@ Point3d operator*(Point3d a, double kerroin);
 struct object{
     Point3d pos, v;
     double m;
+    string name;
     object();
-    object(Point3d pos, Point3d v, double m);
+    object(Point3d pos, Point3d v, double m, string name);
 }
 
 

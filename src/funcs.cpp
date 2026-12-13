@@ -31,7 +31,7 @@ Point3d operator*(Point3d a, double kerroin){
 
 Point3d a_vec(Point3d r_vec, double M){
 
-    double r = norm(r);  // meters
+    double r = norm(r_vec);  // meters
     double gamma = 6.6743 * std::pow(10, -11);  //  N m^2 / kg^2
 
     double a = gamma * M / (r*r*r); // 1 / s^2
