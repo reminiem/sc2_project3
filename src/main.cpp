@@ -8,22 +8,32 @@ int main(){
 	double dt = 0.01;
 	int steps = static_cast<int>(t_max/dt);
 
-
+	// defining the input and output files
 	std::ofstream out("output.dat");
-	out << std::setprecision(10);
+
+	std::ifstream in("input.dat");
+
+
 	// a list where previous interation initial values can be stored temporarily
 	std::vector<object> object_storage(object_count);
-
-    // Tässä yks loop, joka laittaa alkupaikat, nopeude, massat ja nimet inputfilestä object_storageen
     
 
+	// read the value of m, aka how many time steps between each recorded state of the system, from the input file
+	int m;
+	in >> m;
+
+	// store initial values of objects from the input file into object_storage
+	
 
 
 
 
 
 
-    
+
+
+
+
 	// object names for the output file
 	for (object obj : object_storage){
 
@@ -33,6 +43,7 @@ int main(){
 	out << "\n";
 
 
+	out << std::setprecision(10);
 
     // oisko sittenki että time loop tässä, ja ite toi verlet funktio laskee vaa kerran yhelle
     // timestepille ne uudet arvot.
