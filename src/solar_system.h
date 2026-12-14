@@ -4,15 +4,16 @@
 #include <iomanip>
 #include <string>
 
-// 
-struct Point3d{
+// Data structure for storing 3D vector components
+struct Point3d {
+
     double x, y, z;
     Point3d();
     Point3d(double x, double y, double z);
 }
 
 
-// This for creating a 3d vector
+// This for creating a 3D vector
 Point3d::Point3d(double x, double y, double z)
     :   x(x), y(y), z(z) {}
 
@@ -31,7 +32,8 @@ Point3d operator*(Point3d a, double kerroin);
 
 
 // This is a new data structure of storing info about planets/objects, (position, velocity, mass, name)
-struct object{
+struct object {
+
     Point3d pos, v;
     double m;
     string name;

@@ -1,9 +1,9 @@
 #include "solar_system.h"
 
-int main(){
+int main() {
 
 	// Time step system for the simulation: starting tine, end time, time step and number of steps
-    long double t = 0.0; //days (ois kätevä ja ymmärrettävä, kato alhaalta että voiks verletille sit syöttää tän sekunteina tolleen)
+    long double t = 0.0; //days 
 	long double t_max = 60189.54; //days (orbital period of neptune)
 	double dt = 1.0;  //days
 	int steps = static_cast<int>(t_max/dt);
@@ -27,17 +27,19 @@ int main(){
 	std::vector<object> object_storage(object_count);
 
 	// Store initial values of objects from the input file into object_storage
-	
 
-	for (size_t i = 0; i < object_count; i++)
-	{		
+	for (size_t i = 0; i < object_count; i++) {		
+
 		std::string name;
 		double x, y, z, v_x, v_y, v_z, m;
+
 		// take values and names from inputfile
 		in >> name >> x >> y >> z >> v_x >> v_y >> v_z >> m;
+
 		// make vectors from coords and velocity components
 		Point3d pos = (x, y, z);
 		Point3d v = (v_x, v_y, v_z);
+
 		// Store data
 		object_storage[i].pos = pos;
 		object_storage[i].v   = v;
@@ -46,12 +48,11 @@ int main(){
 	}
 
 
-
 	// Title line for the output file
 	out << "Time [10^X s]" << "\t";
 
 	for (object obj : object_storage) {
-
+		
 	    out << obj.name << "\t"; 
 	}
 
@@ -67,7 +68,7 @@ int main(){
 			out << t << "\t";
 
 			for (object obj : object_storage) {
-
+				
 				out << obj.pos.x << "\t" << obj.pos.y << "\t" << obj.pos.z << "\t";
 			}
 			
@@ -75,7 +76,7 @@ int main(){
 		}
 
         // Calculate new values for object parameters with the Verlet function
-        verlet(object_storage, dt*86400, object_count); //dt in seconds (toimiiko näin?)
+        verlet(object_storage, dt*86400, object_count); //dt in seconds
 
         // Advance time
         t += dt;
