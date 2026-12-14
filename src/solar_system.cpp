@@ -10,28 +10,40 @@ int main(){
 
 	// Defining the input and output files
 	std::ofstream out("output.dat");
-	out << std::setprecision(10);
+	out << std::setprecision(10);	
 
 	std::ifstream in("input.dat");
-
-
-	// A list where previous interation initial values can be stored temporarily
-	std::vector<object> object_storage(object_count);
     
 
 	// Read the value of m aka how many time steps between each recorded state of the system from the input file
 	int m;
 	in >> m;
 
+	// Read the number of objects from input file
+	int object_count;
+	in >> object_count;
+
+	// A list where previous interation initial values can be stored temporarily
+	std::vector<object> object_storage(object_count);
+
 	// Store initial values of objects from the input file into object_storage
 	
 
-
-
-
-
-
-
+	for (size_t i = 0; i < object_count; i++)
+	{		
+		std::string name;
+		double x, y, z, v_x, v_y, v_z, m;
+		// take values and names from inputfile
+		in >> name >> x >> y >> z >> v_x >> v_y >> v_z >> m;
+		// make vectors from coords and velocity components
+		Point3d pos = (x, y, z);
+		Point3d v = (v_x, v_y, v_z);
+		// Store data
+		object_storage[i].pos = pos;
+		object_storage[i].v   = v;
+		object_storage[i].m   = m;
+		object_storage[i].name = name;
+	}
 
 
 
@@ -50,7 +62,7 @@ int main(){
     for (int i = 0; i <= steps; i++) {
 
 		// Storing every mth state of the system into the output file
-		if (i % m == 0) {
+		if (i % m == 0) {	
 
 			out << t << "\t";
 
@@ -63,7 +75,7 @@ int main(){
 		}
 
         // Calculate new values for object parameters with the Verlet function
-        verlet(object_storage, dt*86400); //dt in seconds (toimiiko näin?)
+        verlet(object_storage, dt*86400, object_count); //dt in seconds (toimiiko näin?)
 
         // Advance time
         t += dt;

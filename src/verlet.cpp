@@ -1,9 +1,8 @@
 #include "solar_system.h"
 
-void verlet(std::vector<object> storage, double dt) {
+// selitä remille &, käytännössä sen sijaan että lois kopion storagesta, ottaa suoraan muistipaikan
+void verlet(std::vector<object>& storage, double dt, int object_count) {
 
-	// Number of objects
-	int object_count = storage.size();
 
 	// This loop goes through all given objects and calculates the next coordinates for them
 	for (int obj_num = 0; obj_num < object_count; obj_num++) {	
@@ -14,27 +13,8 @@ void verlet(std::vector<object> storage, double dt) {
 		double  m        = storage[obj_num].m; 
 
 
-		// Initial acceleration of object without any forces
-			Point3d a_init = (0, 0, 0);
-
-		// Loop for calculating sum of accelertaions caused by every object
-		//HUOHHHHHHHHUOHOUHOHUHUHOUHOHUHUHOHUOHUOHUHOHHHH MIUAMAUIAMIAUMIAUUUU
-		//:3
-		for (object opp : storage) {	
-			// Skips the object itself, we want only other objects that affect this one
-			if (opp.name == storage[obj_num].name) {
-				continue;
-			}
-			
-			// Distance vector to opponent and mass of opponent
-			Point3d r_vec = opp.pos - pos_init;
-			double M = opp.m;
-			// Acceleration caused by opponent
-			Point3d a_vec_opp = a_vec(r_vec, M); 
-			// Sums opponent acceleration to the total
-			Point3d a_init = a_init + a_vec_opp;
-			// Loop goes again through all objects in the object_storage until a_init contains the sum of acceleration
-		}
+		// Calculate initial acceleration
+		Point3d a_init = a_sum(storage, pos_init, obj_num); 
 		
 
 		// The velocity Verlet algorithm calculations
@@ -42,19 +22,17 @@ void verlet(std::vector<object> storage, double dt) {
 		// pos_i+1
 		Point3d pos_next = pos_init + v_init * dt + a_init * (0.5*dt*dt);
 
+
 		// a_i+1
-		Point3d a_next = a_vec(pos_next, M); // ja tälle piti tehä mitä?????
+		Point3d a_next = a_sum(storage, pos_next, obj_num); 
+
 
 		// v_i+1
 		Point3d v_next = v_init + (a_init + a_next) * (0.5*dt);
 
 
-		// Define initial coords and velocity for next loop
-		Point3d pos_init = pos_next;
-		Point3d v_init = v_next;
-
-		// Before next iteration, the new pos_init and v_init must be memorised for next timestep
-		object must_be_saved = (pos_init, v_init, m);
-		storage[obj_num] = must_be_saved;
+		// Before next iteration, the new position and velocity vectors must be saved.
+		storage[obj_num].pos = pos_next;
+		storage[obj_num].v   = v_next;
 	}
 }
