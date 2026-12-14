@@ -10,8 +10,8 @@ name of the object (**needs to be unique**), initial position x, y and z compone
 ---
 
 Example:<br>
+    10 
     9 
-    10
     "Sun"       x    y    z    v_x    v_y    v_z    m  
     "Mercury"   x    y    z    v_x    v_y    v_z    m  
     "Venus"     x    y    z    v_x    v_y    v_z    m  
