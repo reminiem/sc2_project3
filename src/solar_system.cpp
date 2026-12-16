@@ -2,12 +2,6 @@
 
 int main() {
 
-	// Time step system for the simulation: starting tine, end time, time step and number of steps
-    long double t = 0.0; //days 
-	long double t_max = 60190; //days (~orbital period of neptune)
-	double dt = 1.0;  //days
-	int steps = static_cast<int>(t_max/dt);
-
 	// Defining the input and output files
 	std::ofstream out("output.dat");
 	out << std::setprecision(10);	
@@ -19,7 +13,11 @@ int main() {
 	int m;
 	in >> m;
 
-	// Read the number of objects from input file
+	// Read the total simulation time from the input file
+	int t_max; //days (~orbital period of neptune)
+	in >> t_max;
+
+	// Read the number of objects from the input file
 	int object_count;
 	in >> object_count;
 
@@ -45,16 +43,10 @@ int main() {
 		object_storage.emplace_back(pos, v, m, name);
 	}
 
-
-	// // Title line for the output file
-	// out << "Time [days]" << "\t";
-
-	// for (object obj : object_storage) {
-		
-	//     out << obj.name << "\t"; 
-	// }
-
-	// out << "\n";
+	// Time step system for the simulation: starting tine, time step and number of steps
+    int t = 0; //days 
+	int dt = 1;  //days
+	int steps = t_max/dt;
 
 
     // Main Verlet function loop

@@ -1,7 +1,8 @@
 ## The input file should be formatted in the following way:
 
-First row: Value of m aka how many time steps (in days) between each recorded state of the system<br>
-Second row: Number of objects in total<br>
+First row: Value of m aka how many time steps (in days) between each recorded state of the system, int<br>
+Second row: Total simulation time (in days), int<br>
+Second row: Number of objects in total, int<br>
 Rest of the rows: The initial values of the objects in the system
 
 Initial values of the objects should be given in this format (each element is separated by tabs or spaces):<br>
@@ -12,6 +13,7 @@ name of the object (**needs to be unique**), initial position x, y and z compone
 Example:
 
     10
+    60190
     9
     Sun             0.0             0.0             0.0             0.0             0.0             0.0             1000000.0
     Mercury         0.067625        0.299415        0.018252        -0.033106       0.007256        0.003631        0.166010

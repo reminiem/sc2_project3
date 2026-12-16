@@ -25,8 +25,9 @@ def ecliptic_cords(name: str, a: float, e: float, i: float, Omega: float, omega:
 
     return print(f'{name}    \t{x:.6f}\t{y:.6f}\t{z:.6f}\t{v_x:.6f}\t{v_y:.6f}\t{v_z:.6f}\t{m:.6f}')
 
-# first row: time step in days, second row: number of objects, third row: center star/object 
-print("10")
+# first row: time step, second row: total simulation time, third row: number of objects, third row: center star/object 
+print("1") #days
+print("150") #days (~orbital period of neptune 60190)
 print("9")
 print("Sun		0.0		0.0		0.0		0.0		0.0		0.0		1000000.0")
 
