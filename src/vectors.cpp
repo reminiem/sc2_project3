@@ -42,7 +42,7 @@ Point3d a_vec(Point3d r_vec, double M) {
 Point3d a_sum(std::vector<object> storage, Point3d pos, int obj_num) {
 
 	// Initial acceleration of object without any forces
-	Point3d a_init = Point3d(0, 0, 0);
+	Point3d a_init = Point3d(0.0, 0.0, 0.0);
 
 	// Loop for calculating sum of accelertaions caused by every object
 	for (object opp : storage) {	
