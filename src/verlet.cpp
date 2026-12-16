@@ -9,7 +9,6 @@ void verlet(std::vector<object>& storage, double dt, int object_count) {
 		// The verlet function takes object_storage as intake, initial conditions from there
 		Point3d pos_init = storage[obj_num].pos;
 		Point3d v_init   = storage[obj_num].v;
-		double  m        = storage[obj_num].m; 
 
 
 		// Calculate initial acceleration

@@ -23,10 +23,12 @@ def ecliptic_cords(name: str, a: float, e: float, i: float, Omega: float, omega:
     v_y = v_p * (-np.sin(Omega) * np.sin(omega) + np.cos(Omega) * np.cos(omega) * np.cos(i))
     v_z = v_p * (np.cos(omega) * np.sin(i))
 
-    return print(f'"{name}"    \t{x:.6f}\t{y:.6f}\t{z:.6f}\t{v_x:.6f}\t{v_y:.6f}\t{v_z:.6f}\t{m:.6f}')
+    return print(f'{name}    \t{x:.6f}\t{y:.6f}\t{z:.6f}\t{v_x:.6f}\t{v_y:.6f}\t{v_z:.6f}\t{m:.6f}')
 
 # first row: time step in days, second row: number of objects, third row: center star/object 
-print(f'10\n9\n"Sun"		0.0		0.0		0.0		0.0		0.0		0.0		1000000.0')
+print("10")
+print("9")
+print("Sun		0.0		0.0		0.0		0.0		0.0		0.0		1000000.0")
 
 # values for orbital elements from Wikipedia; the free encyclopedia
 ecliptic_cords("Mercury", 0.387098, 0.205630, 0.1222603, 0.8435351, 0.5083097, 0.16601)

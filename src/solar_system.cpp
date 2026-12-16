@@ -4,7 +4,7 @@ int main() {
 
 	// Time step system for the simulation: starting tine, end time, time step and number of steps
     long double t = 0.0; //days 
-	long double t_max = 60189.54; //days (orbital period of neptune)
+	long double t_max = 60190; //days (~orbital period of neptune)
 	double dt = 1.0;  //days
 	int steps = static_cast<int>(t_max/dt);
 
@@ -24,7 +24,8 @@ int main() {
 	in >> object_count;
 
 	// A list where previous interation initial values can be stored temporarily
-	std::vector<object> object_storage(object_count);
+	std::vector<object> object_storage;
+	object_storage.reserve(object_count); // Reserve capacity (meil ei oo tolle object structille default constructorii nii pitää tehä näin)
 
 	// Store initial values of objects from the input file into object_storage
 
@@ -37,19 +38,16 @@ int main() {
 		in >> name >> x >> y >> z >> v_x >> v_y >> v_z >> m;
 
 		// make vectors from coords and velocity components
-		Point3d pos = Point3d(x, y, z);
-		Point3d v = Point3d(v_x, v_y, v_z);
+		Point3d pos(x, y, z);
+    	Point3d v(v_x, v_y, v_z);
 
 		// Store data
-		object_storage[i].pos = pos;
-		object_storage[i].v   = v;
-		object_storage[i].m   = m;
-		object_storage[i].name = name;
+		object_storage.emplace_back(pos, v, m, name);
 	}
 
 
 	// Title line for the output file
-	out << "Time [day]" << "\t";
+	out << "Time [days]" << "\t";
 
 	for (object obj : object_storage) {
 		
