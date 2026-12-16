@@ -37,8 +37,8 @@ int main() {
 		in >> name >> x >> y >> z >> v_x >> v_y >> v_z >> m;
 
 		// make vectors from coords and velocity components
-		Point3d pos = (x, y, z);
-		Point3d v = (v_x, v_y, v_z);
+		Point3d pos = Point3d(x, y, z);
+		Point3d v = Point3d(v_x, v_y, v_z);
 
 		// Store data
 		object_storage[i].pos = pos;
@@ -49,7 +49,7 @@ int main() {
 
 
 	// Title line for the output file
-	out << "Time [10^X s]" << "\t";
+	out << "Time [day]" << "\t";
 
 	for (object obj : object_storage) {
 		
@@ -76,7 +76,7 @@ int main() {
 		}
 
         // Calculate new values for object parameters with the Verlet function
-        verlet(object_storage, dt*86400, object_count); //dt in seconds
+        verlet(object_storage, dt, object_count);
 
         // Advance time
         t += dt;
