@@ -46,15 +46,15 @@ int main() {
 	}
 
 
-	// Title line for the output file
-	out << "Time [days]" << "\t";
+	// // Title line for the output file
+	// out << "Time [days]" << "\t";
 
-	for (object obj : object_storage) {
+	// for (object obj : object_storage) {
 		
-	    out << obj.name << "\t"; 
-	}
+	//     out << obj.name << "\t"; 
+	// }
 
-	out << "\n";
+	// out << "\n";
 
 
     // Main Verlet function loop
@@ -63,14 +63,14 @@ int main() {
 		// Storing every mth state of the system into the output file
 		if (i % m == 0) {	
 
-			out << t << "\t";
+			out << object_count << "\nTime = " << t << "\n";
 
 			for (object obj : object_storage) {
 				
-				out << obj.pos.x << "\t" << obj.pos.y << "\t" << obj.pos.z << "\t";
+				out << obj.name << "\t" << obj.pos.x << "\t" << obj.pos.y << "\t" << obj.pos.z << "\n";
 			}
 			
-			out << "\n";
+			// out << "\n";
 		}
 
         // Calculate new values for object parameters with the Verlet function
