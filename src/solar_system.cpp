@@ -43,6 +43,7 @@ int main() {
 		object_storage.emplace_back(pos, v, m, name);
 	}
 
+	
 	// Time step system for the simulation: starting tine, time step and number of steps
     int t = 0; //days 
 	int dt = 1;  //days
@@ -55,14 +56,12 @@ int main() {
 		// Storing every mth state of the system into the output file
 		if (i % m == 0) {	
 
-			out << object_count << "\nTime = " << t << "\n";
+			out << object_count << "\n" << "Time = " << t << "\n";
 
 			for (object obj : object_storage) {
 				
 				out << obj.name << "\t" << obj.pos.x << "\t" << obj.pos.y << "\t" << obj.pos.z << "\n";
 			}
-			
-			// out << "\n";
 		}
 
         // Calculate new values for object parameters with the Verlet function
