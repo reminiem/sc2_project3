@@ -14,7 +14,7 @@ int main() {
 	in >> k;
 
 	// Read the total simulation time from the input file
-	int t_max; //days (~orbital period of neptune)
+	int t_max; //days 
 	in >> t_max;
 
 	// Time step system for the simulation: starting tine, time step and number of steps
