@@ -6,7 +6,7 @@ Second row: Number of objects in total, int<br>
 Rest of the rows: The initial values of the objects in the system
 
 Initial values of the objects should be given in this format (each element is separated by tabs or spaces):<br>
-name of the object (**needs to be unique**), initial position x, y and z components, orbital speed at periapsis x, y and z components, mass of the object
+name of the object (**needs to be unique**), initial position x, y and z components, orbital speed at periapsis x, y and z components, mass of the object (Sun mass * 10^(-6))
 
 ---
 
