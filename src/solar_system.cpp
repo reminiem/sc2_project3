@@ -9,7 +9,7 @@ int main() {
 	std::ifstream in("input.dat");
     
 
-	// Read the value of m aka how many time steps between each recorded state of the system from the input file
+	// Read the value of k aka how many time steps between each recorded state of the system from the input file
 	int k;
 	in >> k;
 
@@ -17,9 +17,17 @@ int main() {
 	int t_max; //days (~orbital period of neptune)
 	in >> t_max;
 
+	// Time step system for the simulation: starting tine, time step and number of steps
+    int t = 0; //days 
+	int dt;  //days
+	in >> dt; //read from inputfile third line
+	int steps = t_max/dt;
+
 	// Read the number of objects from the input file
 	int object_count;
 	in >> object_count;
+
+	
 
 	// A list where previous interation initial values can be stored temporarily
 	std::vector<object> object_storage;
@@ -44,10 +52,7 @@ int main() {
 	}
 
 	
-	// Time step system for the simulation: starting tine, time step and number of steps
-    int t = 0; //days 
-	int dt = 1;  //days
-	int steps = t_max/dt;
+	
 
 
     // Main Verlet function loop
