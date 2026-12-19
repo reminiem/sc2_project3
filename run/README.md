@@ -1,13 +1,13 @@
 ## The input file should be formatted in the following way:
 
-First row: How many time steps (in days) between each recorded state of the system, int<br>
+First row: Length of timesteps (in days) between each recorded state of the system, int<br>
 Second row: Total simulation time (in days), int<br>
-Third row: Time step (in days) used in the calculations for the velocity Verlet algorithm, int<br>
+Third row: Timestep (in days) used in the calculations for the Velocity Verlet algorithm, int<br>
 Fourth row: Number of objects in total, int<br>
 Rest of the rows: The initial values of the objects in the system
 
-Initial values of the objects should be given in this format (each element is separated by tabs or spaces):<br>
-name of the object (**needs to be unique**), initial position x, y and z components (AU), orbital speed at periapsis x, y and z components (AU/day), mass of the object (Sun mass * 10^(-6))
+Initial values of the objects should be given in this format (each element is separated by tabs or spaces, use "." for the decimal separator):<br>
+name of the object (**needs to be unique**), initial position x, y and z components (AU), initial velocity x, y and z components (AU/day), mass of the object (solar mass * 10^(-6))
 
 ---
 
