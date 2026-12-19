@@ -3,3 +3,4 @@
 *.o
 *.py
 solar_system
+src/*.dat
