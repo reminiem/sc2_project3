@@ -1,8 +1,8 @@
 ## The input file should be formatted in the following way:
 
-First row: Length of timesteps (in days) between each recorded state of the system, int<br>
+First row: Length of timestep (in days) between each recorded state of the system (k), int<br>
 Second row: Total simulation time (in days), int<br>
-Third row: Timestep (in days) used in the calculations for the Velocity Verlet algorithm, int<br>
+Third row: Length of timestep (in days) used in the calculations for the Velocity Verlet algorithm (dt), int<br>
 Fourth row: Number of objects in total, int<br>
 Rest of the rows: The initial values of the objects in the system
 
