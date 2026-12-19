@@ -10,8 +10,8 @@ int main() {
     
 
 	// Read the value of m aka how many time steps between each recorded state of the system from the input file
-	int m;
-	in >> m;
+	int k;
+	in >> k;
 
 	// Read the total simulation time from the input file
 	int t_max; //days (~orbital period of neptune)
@@ -23,7 +23,7 @@ int main() {
 
 	// A list where previous interation initial values can be stored temporarily
 	std::vector<object> object_storage;
-	object_storage.reserve(object_count); // Reserve capacity (meil ei oo tolle object structille default constructorii nii pitää tehä näin)
+	object_storage.reserve(object_count); // Reserve capacity for objects
 
 	// Store initial values of objects from the input file into object_storage
 
@@ -54,7 +54,7 @@ int main() {
     for (int i = 0; i <= steps; i++) {
 
 		// Storing every mth state of the system into the output file
-		if (i % m == 0) {	
+		if (i % k == 0) {	
 
 			out << object_count << "\n" << "Time = " << t << "\n";
 

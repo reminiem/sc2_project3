@@ -1,6 +1,7 @@
 #include "solar_system.h"
 
-// selitä remille &, käytännössä sen sijaan että lois kopion storagesta, ottaa suoraan muistipaikan
+
+
 void verlet(std::vector<object>& storage, double dt, int object_count) {
 
 	// This loop goes through all given objects and calculates the next coordinates for them
@@ -13,7 +14,7 @@ void verlet(std::vector<object>& storage, double dt, int object_count) {
 
 		// Calculate initial acceleration
 		Point3d a_init = a_sum(storage, pos_init, obj_num); 
-		
+		//std::cout << a_init.x <<",  "<< a_init.y <<",  " << a_init.z << '\n';
 
 		// The velocity Verlet algorithm calculations
 

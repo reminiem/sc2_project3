@@ -3,13 +3,13 @@
 // vector1 - vector2 works
 Point3d operator-(Point3d a, Point3d b) {
 
-    return Point3d(a.x - b.x, a.y - b.y, a.z - a.z);
+    return Point3d(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
 // vector1 + vector2
 Point3d operator+(Point3d a, Point3d b) {
 
-    return Point3d(a.x + b.x, a.y + b.y, a.z + a.z);
+    return Point3d(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
 // norm of vector
@@ -31,7 +31,7 @@ Point3d a_vec(Point3d r_vec, double M) {
     double r = norm(r_vec);  // AU
     double gamma = (4*std::numbers::pi*std::numbers::pi)/(365*365);  //  AU^3/(M_sun * day^2)
 
-    double a = gamma * M / (r*r*r); // 1 / day^2
+    double a = gamma * M * std::pow(10, -6) / (r*r*r); // 1 / day^2
 
     Point3d a_vec = r_vec * a;
 
