@@ -1,3 +1,5 @@
 *.typ
 *.pdf
 *.o
+*.py
+solar_system
