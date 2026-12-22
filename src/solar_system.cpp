@@ -9,26 +9,25 @@ int main() {
 	std::ifstream in("input.dat");
     
 
-	// Read the value of k aka how many time steps between each recorded state of the system from the input file
+	// Read the value of k aka how many timesteps between each recorded state of the system from the input file
 	int k;
 	in >> k;
 
-	// Read the total simulation time from the input file
-	int t_max; //days 
+	// Read the total simulation time and the algorithm timestep from the input file
+	double t_max; //days 
 	in >> t_max;
+	double dt;  //days
+	in >> dt; 
 
 	// Time step system for the simulation: starting tine, time step and number of steps
-    int t = 0; //days 
-	int dt;  //days
-	in >> dt; //read from inputfile third line
-	int steps = t_max/dt;
+    double t = 0.0; //days 
+	int steps = static_cast<int>(t_max/dt);
 
 	// Read the number of objects from the input file
 	int object_count;
 	in >> object_count;
 
 	
-
 	// A list where previous interation initial values can be stored temporarily
 	std::vector<object> object_storage;
 	object_storage.reserve(object_count); // Reserve capacity for objects
@@ -52,13 +51,10 @@ int main() {
 	}
 
 	
-	
-
-
     // Main Verlet function loop
     for (int i = 0; i <= steps; i++) {
 
-		// Storing every mth state of the system into the output file
+		// Storing every kth state of the system into the output file
 		if (i % k == 0) {	
 
 			out << object_count << "\n" << "Time = " << t << "\n";
